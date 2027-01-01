@@ -4,7 +4,7 @@ compatibility_date = "2026-11-01"
 
 [[kv_namespaces]]
 binding = "SMA_CONFIG"
-id = "REPLACE_WITH_CREATED_KV_NAMESPACE_ID"
+id = "21e32e170a8f4a1a954c4faefbd43b42"
 
 [vars]
 SITE_ORIGIN = "https://adarshaijaz-beep.github.io"

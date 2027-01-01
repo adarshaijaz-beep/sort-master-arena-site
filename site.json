@@ -2,7 +2,7 @@
   "brand": "Sort Master Arena",
   "contactEmail": "",
   "downloadUrl": "",
-  "apiBase": "",
+  "apiBase": "https://sort-master-arena-admin.adarshaijaz.workers.dev",
   "games": [
     {"id":"sort-master-3d","name":"Sort Master 3D","tagline":"Colorful pieces, clever levels, and that just-right click.","status":"available"},
     {"id":"pipe-connect","name":"Pipe Connect","tagline":"Turn the pieces. Make the path. Let your brain exhale.","status":"available"},
