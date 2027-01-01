@@ -2,7 +2,7 @@
   const $ = id => document.getElementById(id);
   const loginPanel = $('login-panel'), dashboard = $('dashboard');
   const apiInput = $('api-url'), passwordInput = $('admin-password');
-  apiInput.value = localStorage.getItem('sma-api-base') || '';
+  apiInput.value = localStorage.getItem('sma-api-base') || 'https://sort-master-arena-admin.adarshaijaz.workers.dev';
   let apiBase = '';
   let session = '';
   const status = (el, message, kind = '') => { el.textContent = message; el.className = `admin-status ${kind}`; };
