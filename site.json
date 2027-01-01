@@ -1,0 +1,13 @@
+{
+  "brand": "Sort Master Arena",
+  "contactEmail": "",
+  "downloadUrl": "",
+  "apiBase": "",
+  "games": [
+    {"id":"sort-master-3d","name":"Sort Master 3D","tagline":"Colorful pieces, clever levels, and that just-right click.","status":"available"},
+    {"id":"pipe-connect","name":"Pipe Connect","tagline":"Turn the pieces. Make the path. Let your brain exhale.","status":"available"},
+    {"id":"memory-master","name":"Memory Master","tagline":"Turn over a few cards. See how much you can keep in mind.","status":"available"},
+    {"id":"block-master","name":"Block Master","tagline":"Drop, line up, clear space. Keep the good streak going.","status":"available"},
+    {"id":"merge-master","name":"Merge Master","tagline":"Bring the matching pieces together. Watch small wins grow.","status":"available"}
+  ]
+}

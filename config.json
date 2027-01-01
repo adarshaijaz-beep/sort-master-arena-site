@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "adsEnabled": false,
+  "interstitialsEnabled": false,
+  "interstitialCooldownSeconds": 180,
+  "maxInterstitialsPerSession": 3,
+  "minGameplaySecondsBeforeInterstitial": 180,
+  "rewardedEnabled": false,
+  "rewardedRequiresUserAction": true,
+  "noAdsOnGameSwitch": true,
+  "noForcedGameplayAds": true,
+  "requireVerifiedRewardCallback": true
+}
