@@ -1,6 +1,10 @@
 const DEFAULT_SITE = { brand: 'Sort Master Arena', contactEmail: '', downloadUrl: '', games: [] };
 const DEFAULT_ADS = { schemaVersion: 1, adsEnabled: false, interstitialsEnabled: false, interstitialCooldownSeconds: 180, maxInterstitialsPerSession: 3, minGameplaySecondsBeforeInterstitial: 180, rewardedEnabled: false, rewardedRequiresUserAction: true, noAdsOnGameSwitch: true, noForcedGameplayAds: true, requireVerifiedRewardCallback: true };
-const text = (body, status = 200, headers = {}) => new Response(body, { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers } });
+const text = (body, status = 200, headers = {}) => {
+  const merged = new Headers({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  for (const [key, value] of new Headers(headers)) merged.set(key, value);
+  return new Response(body, { status, headers: merged });
+};
 const json = (value, status = 200, headers = {}) => text(JSON.stringify(value), status, headers);
 function cors(request, env) {
   const origin = request.headers.get('Origin');
