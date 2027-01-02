@@ -55,6 +55,9 @@ export default { async fetch(request, env) {
     return json(site, 200, headers);
   }
   if (url.pathname === '/api/login' && request.method === 'POST') {
+    const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+    const rate = await env.LOGIN_RATE_LIMITER?.limit({ key: `login:${ip}` });
+    if (rate && !rate.success) return json({ error: 'Too many sign-in attempts. Try again in a minute.' }, 429, headers);
     const data = await request.json().catch(() => ({}));
     if (typeof data.password !== 'string' || data.password.length > 512 || data.password !== env.ADMIN_PASSWORD) return json({ error: 'Invalid password.' }, 401, headers);
     return json({ ok: true, session: await sessionToken(env) }, 200, headers);

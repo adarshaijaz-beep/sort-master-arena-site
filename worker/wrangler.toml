@@ -8,3 +8,11 @@ id = "21e32e170a8f4a1a954c4faefbd43b42"
 
 [vars]
 SITE_ORIGIN = "https://adarshaijaz-beep.github.io"
+
+[[ratelimits]]
+name = "LOGIN_RATE_LIMITER"
+namespace_id = "4702119035"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
