@@ -1,5 +1,6 @@
 const DEFAULT_SITE = { brand: 'Sort Master Arena', contactEmail: '', downloadUrl: '', games: [] };
 const DEFAULT_ADS = { schemaVersion: 1, adsEnabled: false, interstitialsEnabled: false, interstitialCooldownSeconds: 180, maxInterstitialsPerSession: 3, minGameplaySecondsBeforeInterstitial: 180, rewardedEnabled: false, rewardedRequiresUserAction: true, noAdsOnGameSwitch: true, noForcedGameplayAds: true, requireVerifiedRewardCallback: true };
+const APP_ADS_LINE = 'google.com, pub-3826543283864026, DIRECT, f08c47fec0942fa0';
 const text = (body, status = 200, headers = {}) => {
   const merged = new Headers({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   for (const [key, value] of new Headers(headers)) merged.set(key, value);
@@ -46,6 +47,12 @@ export default { async fetch(request, env) {
   if (!env.SMA_CONFIG || !env.ADMIN_PASSWORD || !env.SESSION_SECRET || !env.SITE_ORIGIN) return json({ error: 'Backend is not configured.' }, 503, headers);
   if (request.headers.get('Origin') && !allowed) return json({ error: 'Origin not allowed.' }, 403);
   const url = new URL(request.url);
+  if (url.pathname === '/' && request.method === 'GET') {
+    return Response.redirect('https://adarshaijaz-beep.github.io/sort-master-arena-site/', 302);
+  }
+  if (url.pathname === '/app-ads.txt' && request.method === 'GET') {
+    return new Response(`${APP_ADS_LINE}\n`, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
+  }
   if (url.pathname === '/api/config' && request.method === 'GET') {
     const ads = await env.SMA_CONFIG.get('ads', 'json') || DEFAULT_ADS;
     return json({ ...DEFAULT_ADS, ...ads, minGameplaySecondsBeforeInterstitial: 180, rewardedRequiresUserAction: true, noAdsOnGameSwitch: true, noForcedGameplayAds: true, requireVerifiedRewardCallback: true }, 200, headers);
