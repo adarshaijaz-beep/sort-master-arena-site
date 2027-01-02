@@ -8,7 +8,14 @@ const text = (body, status = 200, headers = {}) => {
 const json = (value, status = 200, headers = {}) => text(JSON.stringify(value), status, headers);
 function cors(request, env) {
   const origin = request.headers.get('Origin');
-  const allowed = origin && (origin === env.SITE_ORIGIN || origin === `${env.SITE_ORIGIN}/`);
+  const allowedOrigins = new Set([
+    env.SITE_ORIGIN,
+    `${env.SITE_ORIGIN}/`,
+    'https://localhost',
+    'http://localhost',
+    'capacitor://localhost',
+  ]);
+  const allowed = origin && allowedOrigins.has(origin);
   const headers = new Headers({ 'Vary': 'Origin', 'Access-Control-Allow-Methods': 'GET,POST,PUT,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type,Authorization' });
   if (allowed) headers.set('Access-Control-Allow-Origin', origin);
   return { allowed, headers };
